@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Inicio - Sistema Académico{% endblock %}
+
+{% block contenido %}
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm">
+    <div class="container-fluid py-2">
+        <h1 class="display-5 fw-bold text-dark">Bienvenido al Sistema de Gestión Académica</h1>
+        <p class="col-md-8 fs-4 text-muted">Administración interna de cursos, estudiantes, profesores y asignaturas.</p>
+    </div>
+</div>
+
+{% if alertas_cursos_vacios %}
+<div class="alert alert-warning shadow-sm" role="alert">
+    <h4 class="alert-heading">⚠️ Atención Administrativa:</h4>
+    <ul>
+        {% for alerta in alertas_cursos_vacios %}
+            <li>{{ alerta }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+<div class="row text-center mt-4">
+    <div class="col-md-6 mb-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body py-4">
+                <h3 class="card-title text-primary">Cursos</h3>
+                <p class="card-text fs-5">Gestiona las carreras y programas académicos vigentes.</p>
+                <a href="{% url 'listar_cursos' %}" class="btn btn-outline-primary px-4">Ver Cursos</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body py-4">
+                <h3 class="card-title text-success">Estudiantes</h3>
+                <p class="card-text fs-5">Administra el listado oficial y la matrícula de alumnos.</p>
+                <a href="{% url 'listar_estudiantes' %}" class="btn btn-outline-success px-4">Ver Estudiantes</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

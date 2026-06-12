@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Listado de Estudiantes{% endblock %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-secondary fw-bold">Control de Estudiantes</h2>
+    <a href="{% url 'crear_estudiante' %}" class="btn btn-success">+ Registrar Estudiante</a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th class="ps-4">Nombre Completo</th>
+                    <th>Email</th>
+                    <th>Curso Inscrito</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if estudiantes %}
+                    {% for estudiante in estudiantes %}
+                    <tr>
+                        <td class="ps-4">{{ estudiante.apellido }}, {{ estudiante.nombre }}</td>
+                        <td>{{ estudiante.email }}</td>
+                        <td><span class="badge bg-info text-dark fs-6 fw-normal">{{ estudiante.curso.nombre }}</span></td>
+                        <td class="text-center">
+                            <a href="{% url 'editar_estudiante' estudiante.pk %}" class="btn btn-sm btn-warning me-1">Editar</a>
+                            <a href="{% url 'eliminar_estudiante' estudiante.pk %}" class="btn btn-sm btn-danger">Eliminar</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center py-4 text-muted">No hay estudiantes matriculados todavía.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

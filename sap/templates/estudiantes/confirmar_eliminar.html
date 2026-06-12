@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Eliminar {{ tipo }}{% endblock %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card border-0 shadow-sm border-top border-danger border-4 mt-5">
+            <div class="card-body text-center p-4">
+                <h3 class="text-danger mb-3">¿Estás seguro?</h3>
+                <p class="fs-5 text-muted mb-4">Esta acción eliminará de forma permanente el registro del {{ tipo }}: <br><strong>{{ objeto }}</strong>.</p>
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="d-flex justify-content-center gap-2">
+                        <a href="{% url 'listar_estudiantes' %}" class="btn btn-light px-4 border">Volver al listado</a>
+                        <button type="submit" class="btn btn-danger px-4">Sí, Eliminar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
